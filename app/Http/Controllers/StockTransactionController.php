@@ -19,8 +19,7 @@ class StockTransactionController extends Controller
 {
     public function __construct(
         private readonly StockLedgerService $stockLedgerService,
-    ) {
-    }
+    ) {}
 
     public function index(Request $request): View
     {

@@ -17,8 +17,7 @@ class StockOutController extends Controller
 {
     public function __construct(
         private readonly StockLedgerService $stockLedgerService,
-    ) {
-    }
+    ) {}
 
     public function index(): View
     {

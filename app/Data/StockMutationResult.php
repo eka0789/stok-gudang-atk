@@ -12,6 +12,5 @@ readonly class StockMutationResult
         public StockTransaction $transaction,
         public bool $wasDuplicate,
         public int $newCurrentStock,
-    ) {
-    }
+    ) {}
 }

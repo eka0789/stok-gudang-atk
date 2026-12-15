@@ -14,6 +14,5 @@ readonly class StockOpnameResult
         public ?StockTransaction $transaction,
         public bool $wasDuplicate,
         public int $newCurrentStock,
-    ) {
-    }
+    ) {}
 }

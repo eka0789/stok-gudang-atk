@@ -13,8 +13,7 @@ class ItemService
 {
     public function __construct(
         private readonly AuditLogService $auditLogService,
-    ) {
-    }
+    ) {}
 
     /**
      * @param  array{search?: string|null, status?: string|null}  $filters

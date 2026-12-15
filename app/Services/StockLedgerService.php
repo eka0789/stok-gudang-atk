@@ -18,8 +18,7 @@ class StockLedgerService
 {
     public function __construct(
         private readonly AuditLogService $auditLogService,
-    ) {
-    }
+    ) {}
 
     /**
      * @param  array{item_id: int|string, transaction_date: string, quantity: int|string, supplier_name: string, notes?: string|null, idempotency_key: string}  $data

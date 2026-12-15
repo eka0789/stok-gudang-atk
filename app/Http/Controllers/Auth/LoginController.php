@@ -17,8 +17,7 @@ class LoginController extends Controller
 {
     public function __construct(
         private readonly AuditLogService $auditLogService,
-    ) {
-    }
+    ) {}
 
     public function showLogin(): View
     {

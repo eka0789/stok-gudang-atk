@@ -19,8 +19,7 @@ class StockOpnameService
     public function __construct(
         private readonly StockLedgerService $stockLedgerService,
         private readonly AuditLogService $auditLogService,
-    ) {
-    }
+    ) {}
 
     /**
      * @param  array{item_id: int|string, opname_date: string, physical_stock: int|string, notes: string, idempotency_key: string}  $data
