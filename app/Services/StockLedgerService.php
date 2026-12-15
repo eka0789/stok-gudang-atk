@@ -61,6 +61,45 @@ class StockLedgerService
         ], $user, 'OUT', 'stock_out');
     }
 
+    /**
+     * @param  array{reference_transaction_id: int|string, direction: string, quantity: int|string, transaction_date: string, notes: string, idempotency_key: string}  $data
+     */
+    public function recordCorrection(array $data, User $user): StockMutationResult
+    {
+        $reference = StockTransaction::query()->find((int) $data['reference_transaction_id']);
+
+        if (! $reference) {
+            throw ValidationException::withMessages([
+                'reference_transaction_id' => 'Transaksi asal yang akan dikoreksi tidak ditemukan.',
+            ]);
+        }
+
+        $direction = (string) $data['direction'];
+        if (! in_array($direction, [StockTransaction::DIRECTION_IN, StockTransaction::DIRECTION_OUT], true)) {
+            throw ValidationException::withMessages([
+                'direction' => 'Arah koreksi harus berupa penambahan (+) atau pengurangan (-).',
+            ]);
+        }
+
+        $type = $direction === StockTransaction::DIRECTION_IN
+            ? StockTransaction::TYPE_CORRECTION_IN
+            : StockTransaction::TYPE_CORRECTION_OUT;
+
+        return $this->recordMutation([
+            'item_id' => (int) $reference->item_id,
+            'type' => $type,
+            'direction' => $direction,
+            'quantity' => (int) $data['quantity'],
+            'transaction_date' => (string) $data['transaction_date'],
+            'supplier_name' => null,
+            'destination' => null,
+            'notes' => trim((string) $data['notes']),
+            'reference_transaction_id' => (int) $reference->id,
+            'stock_opname_id' => null,
+            'idempotency_key' => trim((string) $data['idempotency_key']),
+        ], $user, 'KOR', 'stock_correction');
+    }
+
     public function computeBalanceAsOf(int $itemId, string $date): int
     {
         return (int) StockTransaction::query()
